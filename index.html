@@ -211,8 +211,8 @@ cy=bTop+bh+20;
 txt(g('date'),cx,cy,{w:700,s:9,c:t.a},D);font(700,9);txt(' '+g('day'),cx+mw(g('date')),cy,{w:500,s:9,c:t.g},D);
 txt(g('right'),cr,cy,{w:500,s:9,c:t.g,al:'right'},D);cy+=6;hline(cx,cr,cy,t.h,D);cy+=18;
 txt(fit(g('title'),cr-cx,700,12),cx,cy,{w:700,s:12},D);cy+=10;
-if(photo){const im=I.photo,pw=cr-cx;let phh=110;if(im)phh=Math.min(300,pw*im.height/im.width);
-if(im){if(D)ctx.drawImage(im,cx,cy,pw,phh)}else{rect(cx,cy,pw,phh,t.p,null,D);if(D){ctx.setLineDash([3,3]);rect(cx,cy,pw,phh,null,t.k,D);ctx.setLineDash([])}}
+if(photo){const im=I.photo,pw=cr-cx;let phh=110;if(im)phh=Math.min(pw*16/9,pw*im.height/im.width);
+if(im){cover(im,cx,cy,pw,phh,D)}else{rect(cx,cy,pw,phh,t.p,null,D);if(D){ctx.setLineDash([3,3]);rect(cx,cy,pw,phh,null,t.k,D);ctx.setLineDash([])}}
 cy+=phh+16;if(g('caption')){cy+=para(g('caption'),cx,cy,cr-cx,{s:10,lh:17,c:'#555555'},D)-6}}
 else{cy+=8;cy+=para(g('text'),cx,cy,cr-cx,{s:11,lh:19,c:'#333333'},D)-8}
 cy+=8;hline(cx,cr,cy,t.h,D);cy+=15;
